@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Predstavljamo ekskluzivne parfeme i modernu šminku uz vrhunski dizajn.">
+    <title>L'Essence | Premium E-Commerce</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Soft Ambient Light Background -->
+    <div class="ambient-light"></div>
+    <div class="ambient-light light-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">L'ESSENCE</a>
+            <div class="nav-links">
+                <a href="#hero" class="nav-item">Naslovnica</a>
+                <a href="#shop" class="nav-item">Kolekcija</a>
+                <!-- New Links -->
+                <a href="#" class="nav-item info-link" data-target="modal-kontakt">Kontakt</a>
+                <a href="#" class="nav-item info-link" data-target="modal-uvjeti">Uvjeti plaćanja</a>
+            </div>
+            <div class="nav-icons">
+                <button aria-label="Search" class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button aria-label="Cart" class="icon-btn cart-btn" id="open-cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button aria-label="Menu" class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">Budućnost Ljepote</span>
+            <h1 class="hero-title">Autentičnost & Moderni Luksuz</h1>
+            <p class="hero-desc">Otkrijte našu ekskluzivno odabranu kolekciju od 25 svjetski poznatih parfema i luksuznih makeup proizvoda. Doživite potpuno novi dizajn ljepote.</p>
+            <a href="#shop" class="btn btn-primary">Otkrijte Kolekciju</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <main id="shop" class="shop-section">
+        <div class="shop-header">
+            <h2 class="section-title">Ekskluzivni Proizvodi</h2>
+            <div class="filters-container">
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="All">Sve</button>
+                    <button class="filter-btn" data-category="Perfume">Parfemi</button>
+                    <button class="filter-btn" data-category="Makeup">Šminka</button>
+                </div>
+                <div class="brand-filter">
+                    <select id="brand-select" aria-label="Filter by Brand">
+                        <option value="All">Svi Brendovi</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <section class="products-grid" id="product-grid">
+            <!-- Products injected by app.js -->
+        </section>
+    </main>
+
+    <footer class="footer glass-element">
+        <div class="footer-content">
+            <h3 class="footer-logo">L'ESSENCE</h3>
+            <p>Vaša premium destinacija za vrhunske mirise i kozmetiku u sasvim novom izdanju.</p>
+            <div class="footer-links">
+                <a href="#" class="info-link" data-target="modal-kontakt">Kontakt</a>
+                <span class="dot-separator">•</span>
+                <a href="#" class="info-link" data-target="modal-uvjeti">Uvjeti plaćanja</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 L'Essence Beauty. Sva prava pridržana.</p>
+        </div>
+    </footer>
+
+    <!-- SHARED OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar glass-element" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Vaša Košarica</h3>
+            <button class="close-btn close-modal-action" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Ukupno:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary w-100">Na Plaćanje</button>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal glass-element" id="product-modal">
+        <div class="modal-content">
+            <button class="close-btn close-modal-action" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modal-body">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Kontakt Modal -->
+    <div class="modal glass-element info-modal" id="modal-kontakt">
+        <div class="modal-content">
+            <button class="close-btn close-modal-action" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="info-modal-body">
+                <h2 class="neon-title">Kontaktirajte Nas</h2>
+                <p>Tu smo zbog vas. Ako imate pitanja vezana uz naše parfeme ili šminku, slobodno nas kontaktirajte dostupnim kanalima:</p>
+                <div class="contact-details">
+                    <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> podrska@lessence.hr</p>
+                    <p><i class="fa-solid fa-phone"></i> <strong>Telefon:</strong> +385 1 234 5678</p>
+                    <p><i class="fa-solid fa-location-dot"></i> <strong>Adresa:</strong> Praška ulica 10, 10000 Zagreb, Hrvatska</p>
+                    <p><i class="fa-solid fa-clock"></i> <strong>Radno vrijeme:</strong> Pon-Pet, 08:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Uvjeti Plaćanja Modal -->
+    <div class="modal glass-element info-modal" id="modal-uvjeti">
+        <div class="modal-content">
+            <button class="close-btn close-modal-action" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="info-modal-body">
+                <h2 class="neon-title">Uvjeti Plaćanja</h2>
+                <p>U tvrtki L'Essence osiguravamo vama brzu, sigurnu i jednostavnu kupovinu. Podržavamo najnovije standarde enkripcije vaših podataka i višestruke opcije plaćanja.</p>
+                
+                <h3 class="gradient-text" style="margin-top: 1.5rem; margin-bottom:0.5rem;">Načini Plaćanja</h3>
+                <ul class="payment-list">
+                    <li><i class="fa-brands fa-cc-visa"></i> <strong>Kreditne i debitne kartice:</strong> Visa, MasterCard, Maestro i Diners (jednokratno i na rate do 12 mjeseci).</li>
+                    <li><i class="fa-brands fa-paypal"></i> <strong>PayPal:</strong> Sigurno plaćanje putem vašeg PayPal korisničkog računa.</li>
+                    <li><i class="fa-solid fa-money-bill-wave"></i> <strong>Pouzeće:</strong> Plaćanje gotovinom dostavljaču prilikom primitka vašeg paketa.</li>
+                    <li><i class="fa-solid fa-building-columns"></i> <strong>Internet bankarstvo:</strong> Dobit ćete podatke za virman odmah po završetku narudžbe.</li>
+                </ul>
+
+                <h3 class="gradient-text" style="margin-top: 1.5rem; margin-bottom:0.5rem;">Sigurnost</em></h3>
+                <p style="font-size: 0.9rem; color: #a0a0a0;">Sva vaša kartična plaćanja provode se kroz 256-bitnu SSL enkripciju s automatskom provjerom u banci (3D Secure). Vaši se podaci ne pohranjuju na našem poslužitelju i ostaju u potpunosti zaštićeni.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
